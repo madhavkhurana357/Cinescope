@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineScope | Explore</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="index.html">CINESCOPE</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a
+        ><a class="active" href="explore.html">Explore</a
+        ><a href="watchlist.html">My Watchlist</a>
+      </div>
+    </nav>
+    <main class="container">
+      <h1 class="page-title">Explore Movies</h1>
+      <p class="muted">Browse the collection and find something to watch.</p>
+      <div class="controls">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search movies..."
+          aria-label="Search movies"
+        /><select id="genre">
+          <option value="">All genres</option></select
+        ><select id="status">
+          <option value="">All movies</option>
+          <option value="watched">Watched</option>
+          <option value="unwatched">Unwatched</option></select
+        ><select id="sort">
+          <option value="default">Sort by: Default</option>
+          <option value="rating-desc">Rating: High to Low</option>
+          <option value="rating-asc">Rating: Low to High</option>
+          <option value="year-desc">Year: Newest First</option>
+          <option value="year-asc">Year: Oldest First</option>
+        </select>
+      </div>
+      <div class="section-heading">
+        <h2>All Movies</h2>
+        <span class="muted" id="result-count"></span>
+      </div>
+      <div id="all-movies" class="movie-grid"></div>
+    </main>
+    <footer>
+      Developed by- Krishnam Garg, Mohit Goyal, Sarang Kumar & Madhav Khurana.
+    </footer>
+    <script src="js/movies.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      const genreSelect = document.getElementById("genre");
+      [...new Set(movies.map((movie) => movie.genre))]
+        .sort()
+        .forEach((genre) => {
+          const option = document.createElement("option");
+          option.value = genre;
+          option.textContent = genre;
+          genreSelect.appendChild(option);
+        });
+      ["search", "genre", "status", "sort"].forEach((id) =>
+        document.getElementById(id).addEventListener("input", filterMovies),
+      );
+      function filterMovies() {
+        let list = [...movies];
+        const query = document
+          .getElementById("search")
+          .value.toLowerCase()
+          .trim();
+        const genre = document.getElementById("genre").value;
+        const status = document.getElementById("status").value;
+        const sort = document.getElementById("sort").value;
+        if (query)
+          list = list.filter((m) => m.title.toLowerCase().includes(query));
+        if (genre) list = list.filter((m) => m.genre === genre);
+        if (status === "watched")
+          list = list.filter((m) => getWatched().includes(m.id));
+        if (status === "unwatched")
+          list = list.filter((m) => !getWatched().includes(m.id));
+        if (sort === "rating-desc") list.sort((a, b) => b.rating - a.rating);
+        if (sort === "rating-asc") list.sort((a, b) => a.rating - b.rating);
+        if (sort === "year-desc") list.sort((a, b) => b.year - a.year);
+        if (sort === "year-asc") list.sort((a, b) => a.year - b.year);
+        document.getElementById("result-count").textContent =
+          `${list.length} movies`;
+        renderGrid("all-movies", list);
+      }
+      filterMovies();
+    </script>
+  </body>
+</html>

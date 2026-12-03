@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineScope | Home</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="index.html">CINESCOPE</a>
+      <div class="nav-links">
+        <a class="active" href="index.html">Home</a
+        ><a href="explore.html">Explore</a
+        ><a href="watchlist.html">My Watchlist</a>
+      </div>
+    </nav>
+    <main class="container">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">Your movie directory</div>
+          <h1>Find your next favourite.</h1>
+          <p>
+            Explore movies, discover new genres and keep track of what you want
+            to watch.
+          </p>
+          <a class="btn" href="explore.html">Explore Movies</a>
+        </div>
+      </section>
+      <div class="section-heading">
+        <h2>Popular Movies</h2>
+        <a class="muted" href="explore.html">View all →</a>
+      </div>
+      <div id="popular-movies" class="movie-grid"></div>
+      <div class="section-heading"><h2>Top Rated</h2></div>
+      <div id="top-movies" class="movie-grid"></div>
+    </main>
+    <footer>
+      Developed by- Krishnam Garg, Mohit Goyal, Sarang Kumar & Madhav Khurana.
+    </footer>
+    <script src="js/movies.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      document.getElementById("popular-movies").innerHTML = movies
+        .slice(0, 5)
+        .map(movieCard)
+        .join("");
+      document.getElementById("top-movies").innerHTML = [...movies]
+        .sort((a, b) => b.rating - a.rating)
+        .slice(0, 5)
+        .map(movieCard)
+        .join("");
+    </script>
+  </body>
+</html>

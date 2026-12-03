@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineScope | Movie Details</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="index.html">CINESCOPE</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="explore.html">Explore</a
+        ><a href="watchlist.html">My Watchlist</a>
+      </div>
+    </nav>
+    <main class="container" id="movie-detail"></main>
+    <footer>
+      Developed by- Krishnam Garg, Mohit Goyal, Sarang Kumar & Madhav Khurana.
+    </footer>
+    <script src="js/movies.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      const id = Number(new URLSearchParams(window.location.search).get("id"));
+
+      const currentMovie = movies.find((movie) => movie.id === id);
+
+      function renderMovieDetail() {
+        const target = document.getElementById("movie-detail");
+
+        if (!currentMovie) {
+          target.innerHTML = `
+            <div class="empty">
+                <h2>Movie not found</h2>
+                <a class="btn" href="explore.html">Back to Explore</a>
+            </div>
+        `;
+          return;
+        }
+
+        const saved = getWatchlist().includes(currentMovie.id);
+        const watched = getWatched().includes(currentMovie.id);
+
+        target.innerHTML = `
+        <a class="muted" href="explore.html">
+            ← Back to movies
+        </a>
+
+        <div class="detail-layout">
+
+            <img class="detail-poster"
+                 src="${currentMovie.poster}"
+                 alt="${currentMovie.title}">
+
+            <div class="detail-content">
+
+                <div class="eyebrow">
+                    ${currentMovie.genre}
+                </div>
+
+                <h1>${currentMovie.title}</h1>
+
+                <div class="detail-line">
+                    ★ ${currentMovie.rating}/10
+                    · ${currentMovie.year}
+                    · ${currentMovie.runtime}
+                </div>
+
+                <div class="status-tags">
+                    ${saved ? '<span class="status-tag saved-tag">In Watchlist</span>' : ""}
+                    ${watched ? '<span class="status-tag watched-tag">Watched ✓</span>' : ""}
+                </div>
+
+                <p>${currentMovie.description}</p>
+
+                <div class="detail-line">
+                    <strong>Director:</strong>
+                    ${currentMovie.director}
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:24px;">
+
+                    <button class="btn"
+                        onclick="toggleWatchlist(${currentMovie.id})">
+
+                        ${saved ? "Remove from Watchlist" : "+ Add to Watchlist"}
+
+                    </button>
+
+                    <button class="btn secondary"
+                        onclick="toggleWatched(${currentMovie.id})">
+
+                        ${watched ? "Mark as Not Watched" : "Mark as Watched"}
+
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    `;
+      }
+
+      renderMovieDetail();
+    </script>
+  </body>
+</html>
